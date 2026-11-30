@@ -16,38 +16,3 @@ public record StreamingInfoDTO(
         List<SnsTopicInfoDTO> snsTopics
 ) {
 }
-
-/**
- * Informacion del stream Kinesis.
- */
-public record KinesisInfoDTO(
-        String streamName,
-        String streamArn,
-        String streamStatus,
-        String streamMode,
-        int shardCount,
-        List<String> shardIds
-) {
-}
-
-/**
- * Informacion de una cola SQS.
- */
-public record SqsQueueInfoDTO(
-        String queueUrl,
-        String queueArn,
-        String queueName,
-        int approximateNumberOfMessages,
-        int approximateNumberOfMessagesNotVisible,
-        int approximateNumberOfMessagesDelayed
-) {
-}
-
-/**
- * Informacion de un topic SNS.
- */
-public record SnsTopicInfoDTO(
-        String topicArn,
-        String topicName
-) {
-}

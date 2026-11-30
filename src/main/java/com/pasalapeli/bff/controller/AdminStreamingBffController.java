@@ -6,8 +6,10 @@ import com.pasalapeli.bff.dto.SqsQueueInfoDTO;
 import com.pasalapeli.bff.dto.StreamingInfoDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import software.amazon.awssdk.services.kinesis.KinesisClient;
@@ -23,7 +25,6 @@ import software.amazon.awssdk.services.sqs.model.ListQueuesRequest;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
@@ -41,10 +42,10 @@ public class AdminStreamingBffController {
     private final SqsClient sqsClient;
     private final SnsClient snsClient;
 
-    @ValueFromEnv("${KINESIS_STREAM_VENTAS:pasalapeli-metrics-stream}")
+    @Value("${KINESIS_STREAM_VENTAS:pasalapeli-metrics-stream}")
     private String streamVentas;
 
-    @ValueFromEnv("${KINESIS_STREAM_SECURITY_LOGS:pasalapeli-metrics-stream}")
+    @Value("${KINESIS_STREAM_SECURITY_LOGS:pasalapeli-metrics-stream}")
     private String streamSecurityLogs;
 
     /**
@@ -67,7 +68,7 @@ public class AdminStreamingBffController {
      */
     @GetMapping("/kinesis/{streamName}")
     public ResponseEntity<KinesisInfoDTO> obtenerInfoKinesisStream(
-            @org.springframework.web.bind.annotation.PathVariable String streamName) {
+            @PathVariable String streamName) {
         return ResponseEntity.ok(obtenerInfoKinesis(streamName));
     }
 
@@ -77,12 +78,12 @@ public class AdminStreamingBffController {
     }
 
     @GetMapping("/sqs/queues")
-    public ResponseEntity<List<SqsQueueInfoDTO>> obtenerColasSQS() {
+    public ResponseEntity<List<SqsQueueInfoDTO>> listarColasSQS() {
         return ResponseEntity.ok(obtenerColasSQS());
     }
 
     @GetMapping("/sns/topics")
-    public ResponseEntity<List<SnsTopicInfoDTO>> obtenerTopicsSNS() {
+    public ResponseEntity<List<SnsTopicInfoDTO>> listarTopicsSNS() {
         return ResponseEntity.ok(obtenerTopicsSNS());
     }
 
