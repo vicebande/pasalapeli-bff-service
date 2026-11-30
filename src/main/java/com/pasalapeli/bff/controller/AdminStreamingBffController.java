@@ -152,7 +152,7 @@ public class AdminStreamingBffController {
 
     private List<SnsTopicInfoDTO> obtenerTopicsSNS() {
         try {
-            var topics = snsClient.listTopics(ListTopicsRequest.builder().maxResults(50).build())
+            var topics = snsClient.listTopics(ListTopicsRequest.builder().build())
                     .topics();
 
             return topics.stream()
