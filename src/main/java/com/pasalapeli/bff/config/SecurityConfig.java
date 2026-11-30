@@ -81,6 +81,8 @@ public class SecurityConfig {
                         .requestMatchers("/ws/**").permitAll()
                         // Healthcheck de Docker / Actuator (no requiere autenticacion)
                         .requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/info").permitAll()
+                        // Streaming info: expone metricas de Kinesis/SQS/SNS para dashboard (sin datos personales)
+                        .requestMatchers("/api/admin/streaming/**").permitAll()
                         // Rutas exclusivas para administradores
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         // Rutas protegidas para clientes y administradores

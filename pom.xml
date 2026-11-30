@@ -50,6 +50,16 @@
             <groupId>software.amazon.awssdk</groupId>
             <artifactId>kinesis</artifactId>
         </dependency>
+        <!-- Amazon SQS: listar colas y atributos para dashboard de streaming -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>sqs</artifactId>
+        </dependency>
+        <!-- Amazon SNS: listar topics para dashboard de streaming -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>sns</artifactId>
+        </dependency>
         <!-- Spring Security & OAuth2 Resource Server para validar JWT de Azure AD -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
