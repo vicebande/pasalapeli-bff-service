@@ -183,13 +183,17 @@ public class SecurityLogFilter extends OncePerRequestFilter {
             }
             String json = new String(Base64.getUrlDecoder().decode(payload), StandardCharsets.UTF_8);
             JsonNode nodo = objectMapper.readTree(json);
+            // LOGUEAR TODO EL PAYLOAD PARA VER QUÉ CLAIMS LLEGAN DE AZURE AD
+            log.info("=== JWT PAYLOAD ===");
+            log.info("{}", nodo.toPrettyString());
+            log.info("=== FIN JWT PAYLOAD ===");
             for (String campo : new String[]{"preferred_username", "upn", "email", "name", "oid"}) {
                 if (nodo.hasNonNull(campo)) {
                     return truncar(nodo.get(campo).asText());
                 }
             }
-        } catch (Exception ignorar) {
-            // Token ilegible: el evento se registra sin usuario.
+        } catch (Exception e) {
+            log.warn("No se pudo decodificar el JWT: {}", e.getMessage());
         }
         return null;
     }
